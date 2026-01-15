@@ -1,0 +1,259 @@
+﻿:root {
+  color-scheme: light;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  background: radial-gradient(1200px 800px at 10% 10%, #f6f2ea, #f1f4f7 60%, #eef2f7 100%);
+  color: #1a1a1a;
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  overflow: hidden;
+}
+
+aside {
+  border-right: 1px solid #dadada;
+  background: #fafafa;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
+.thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.thread-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: #fff;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.thread-item span {
+  flex: 1;
+}
+
+.thread-item.active {
+  border-color: #222;
+  background: #f0eee8;
+}
+
+.thread-delete {
+  border: 1px solid #b45454;
+  background: #fff;
+  color: #b45454;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.thread-delete:hover {
+  background: #fbecec;
+}
+
+.chat-shell {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  min-height: 0;
+}
+
+.messages {
+  padding: 24px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.message {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+  max-width: 720px;
+}
+
+.message.assistant {
+  background: #f8f6f2;
+  border-color: #ded9cf;
+}
+
+.message .meta {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-bottom: 6px;
+}
+
+.chat-input {
+  border-top: 1px solid #e4e4e4;
+  padding: 16px 24px;
+  display: flex;
+  gap: 12px;
+  background: #ffffff;
+}
+
+.chat-input textarea {
+  flex: 1;
+  min-height: 64px;
+  resize: vertical;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #d0d0d0;
+  font-family: inherit;
+}
+
+.chat-input button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #222;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}
+
+.tool-card {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed #9c9c9c;
+  background: #fefcf6;
+  font-size: 14px;
+}
+
+.tool-card button {
+  margin-right: 8px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #333;
+  color: #fff;
+}
+
+.table-preview {
+  overflow: auto;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  margin-top: 8px;
+}
+
+.table-preview table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table-preview th,
+.table-preview td {
+  border: 1px solid #ddd;
+  padding: 6px;
+  font-size: 12px;
+  text-align: left;
+}
+
+.table-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.table-modal .panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  width: min(90vw, 900px);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.table-grid {
+  overflow: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.table-grid table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table-grid th,
+.table-grid td {
+  border: 1px solid #eee;
+  padding: 8px;
+  font-size: 12px;
+  min-width: 80px;
+}
+
+.table-grid td.selected {
+  background: #ffe8b2;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+
+  aside {
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    min-height: auto;
+  }
+
+  .chat-shell {
+    height: auto;
+    min-height: 80vh;
+  }
+
+  body {
+    overflow: auto;
+  }
+}
