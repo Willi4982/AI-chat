@@ -1,6 +1,6 @@
 # AI Chat (Next.js 16 + Bun + SQLite + XLSX + Vercel AI SDK)
 
-Repository: добавьте ссылку на репозиторий при публикации.
+Repository: https://github.com/Willi4982/AI-chat
 
 ## Требования
 - Bun 1.3+
